@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { supabase } from "@/lib/supabase";
 import { statusConfig, sourceConfig, formatDate, cn } from "@/lib/utils";
 import {
@@ -14,6 +15,7 @@ type SortKey = keyof Lead;
 type SortDir = "asc" | "desc";
 
 export function LeadsTable() {
+  const router = useRouter();
   const [leads, setLeads] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
@@ -160,7 +162,8 @@ export function LeadsTable() {
                     key={lead.id}
                     onMouseEnter={() => setHoveredRow(lead.id)}
                     onMouseLeave={() => setHoveredRow(null)}
-                    className={cn("border-b border-white/3 transition-colors", isHovered ? "bg-white/3" : "bg-transparent")}
+                    onClick={() => router.push(`/leads/${lead.id}`)}
+                    className={cn("border-b border-white/3 transition-colors cursor-pointer", isHovered ? "bg-white/3" : "bg-transparent")}
                   >
                     <td className="px-4 py-3.5">
                       <div className="flex items-center gap-2.5 justify-end">
